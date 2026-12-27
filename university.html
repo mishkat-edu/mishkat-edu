@@ -176,8 +176,8 @@ h1{font-size:30px;margin:6px 0 4px}
       <div class="sp-item">
         <b>المدرسة العليا للأساتذة — ملمح التعليم المتوسط، تخصص التاريخ والجغرافيا</b>
         <em>ENS (PEM) · السنة الأولى والسنة الثانية</em>
-        <span>يُضاف محتواه تدريجياً، وستظهر موادها وملخصاتها تباعاً.</span>
-        <div class="sp-tag">قيد الإضافة</div>
+        <span>مواد السنتين متوفرة، وتُضاف ملخصاتها وتمارينها تباعاً.</span>
+        <div class="sp-tag">متوفر · الملفات تُضاف تباعاً</div>
       </div>
 
       <p class="sp-foot">وسنضيف تخصصات أخرى قريباً بإذن الله، تابعونا.</p>
@@ -227,7 +227,14 @@ h1{font-size:30px;margin:6px 0 4px}
     notes:V+'<path d="M8 5h14a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M11 11h8M11 15h8M11 19h5"/></svg>',
     exam:V+'<circle cx="16" cy="16" r="11"/><path d="M11 16l3.5 3.5L21 12"/></svg>',
     ai:V+'<rect x="9" y="9" width="14" height="14" rx="3"/><path d="M13 4v5M19 4v5M13 23v5M19 23v5M4 13h5M4 19h5M23 13h5M23 19h5"/></svg>',
-    history:V+'<path d="M6 26h20"/><path d="M8 26V12M13 26V12M19 26V12M24 26V12"/><path d="M5 12l11-7 11 7"/></svg>'
+    history:V+'<path d="M6 26h20"/><path d="M8 26V12M13 26V12M19 26V12M24 26V12"/><path d="M5 12l11-7 11 7"/></svg>',
+    map:V+'<path d="M4 8l8-3 8 3 8-3v19l-8 3-8-3-8 3z"/><path d="M12 5v19M20 8v19"/></svg>',
+    compass:V+'<circle cx="16" cy="16" r="11"/><path d="M20.5 11.5l-3 6-6 3 3-6z"/></svg>',
+    chart:V+'<path d="M4 27h24"/><path d="M7 27V15M13 27V8M19 27V18M25 27V11"/></svg>',
+    people:V+'<circle cx="12" cy="11" r="4"/><circle cx="22" cy="12" r="3"/><path d="M4 26c0-5 3.5-8 8-8s8 3 8 8"/><path d="M21 19c4 0 7 2 7 7"/></svg>',
+    person:V+'<circle cx="16" cy="11" r="5"/><path d="M6 27c0-5.5 4.5-9 10-9s10 3.5 10 9"/></svg>',
+    cloud:V+'<path d="M9 23a6 6 0 0 1 .6-11.9A7 7 0 0 1 23 12.5a5.2 5.2 0 0 1 0 10.5z"/></svg>',
+    mountain:V+'<path d="M3 26l9-16 5 8 4-6 8 14z"/></svg>'
   };
 
   /* السنة الأولى PEP: topics مصفوفة = أسماء الملخصات (المحاور)، و topics:null = مادة بلا محاور */
@@ -263,8 +270,38 @@ h1{font-size:30px;margin:6px 0 4px}
     {n:'تاريخ الفكر',c:'history',ic:ICON.history,topics:null}
   ];
 
-  /* موادّ كل بطاقة: ens1/ens2 = PEP، و pem1/pem2 = تاريخ وجغرافيا (قيد الإعداد) */
-  var MAP={ens1:SUBJECTS1,ens2:SUBJECTS2,pem1:[],pem2:[]};
+  /* السنة الأولى PEM (تاريخ وجغرافيا): مواد بلا محاور */
+  var SUBJECTS3=[
+    {n:'الجزائر وشمال إفريقيا',c:'algna',ic:ICON.map,topics:null},
+    {n:'تاريخ صدر الإسلام',c:'sadr',ic:ICON.islam,topics:null},
+    {n:'تاريخ الحضارات',c:'civ',ic:ICON.literature,topics:null},
+    {n:'ما قبل التاريخ',c:'prehist',ic:ICON.mountain,topics:null},
+    {n:'جغرافيا بشرية 1',c:'hgeo',ic:ICON.people,topics:null},
+    {n:'مبادئ علم الخرائط',c:'maps',ic:ICON.compass,topics:null},
+    {n:'الإحصاء الجغرافي 1',c:'stat',ic:ICON.chart,topics:null},
+    {n:'تكنولوجيا الإعلام',c:'ict',ic:ICON.it,topics:null},
+    {n:'جغرافيا طبيعية 1',c:'pgeo',ic:ICON.english,topics:null},
+    {n:'الإنجليزية 1',c:'eng',ic:ICON.english,topics:null},
+    {n:'تاريخ الجزائر',c:'dz',ic:ICON.history,topics:null}
+  ];
+
+  /* السنة الثانية PEM (تاريخ وجغرافيا): مواد بلا محاور */
+  var SUBJECTS4=[
+    {n:'تحليل الوثائق الجغرافية',c:'docs',ic:ICON.notes,topics:null},
+    {n:'تاريخ أوروبا ق.و',c:'euro',ic:ICON.history,topics:null},
+    {n:'تاريخ الخلافة العباسية',c:'abbas',ic:ICON.islam,topics:null},
+    {n:'الجغرافيا المناخية/ح',c:'clim',ic:ICON.cloud,topics:null},
+    {n:'الذكاء الاصطناعي في التعلم',c:'ai',ic:ICON.ai,topics:null},
+    {n:'جغرافيا السكان 1',c:'pop',ic:ICON.people,topics:null},
+    {n:'علم نفس نمو/طفل.م',c:'psy',ic:ICON.person,topics:null},
+    {n:'الإنجليزية 1',c:'eng',ic:ICON.english,topics:null},
+    {n:'تقنيات التعلم في التاريخ/ج',c:'tech',ic:ICON.writing,topics:null},
+    {n:'تاريخ المغرب الإسلامي',c:'maghrib',ic:ICON.islam,topics:null},
+    {n:'تاريخ الجزائر',c:'dz',ic:ICON.history,topics:null}
+  ];
+
+  /* موادّ كل بطاقة: ens1/ens2 = PEP، و pem1/pem2 = تاريخ وجغرافيا */
+  var MAP={ens1:SUBJECTS1,ens2:SUBJECTS2,pem1:SUBJECTS3,pem2:SUBJECTS4};
 
   /* بطاقات ملخصات الموضوع الأول من الإسلامية (الأديان) */
   var RELS=[
@@ -275,7 +312,7 @@ h1{font-size:30px;margin:6px 0 4px}
   ];
 
   /* كلمات إضافية تساعد البحث عن المادة */
-  var ALIAS={math:'رياضيات math',phys:'فيزياء physique',chem:'كيمياء',ict:'tic اعلام اتصال',rhet:'بلاغه',gram:'نحو',morph:'صرف',lit:'ادب',islam:'اسلاميه تربيه',dict:'املاء',eng:'انجليزيه english',calli:'خط',writ:'كتابه تعبير',comp:'اعلام الي حاسوب informatique',gram2:'نحو',psy:'نفس',morph2:'صرف',crit:'نقد',math2:'رياضيات',bio:'احياء بيولوجيا',islam2:'اسلاميه تربيه',ling:'لسانيات',eng2:'انجليزيه english',ai:'ذكاء اصطناعي',history:'تاريخ فكر'};
+  var ALIAS={math:'رياضيات math',phys:'فيزياء physique',chem:'كيمياء',ict:'tic اعلام اتصال',rhet:'بلاغه',gram:'نحو',morph:'صرف',lit:'ادب',islam:'اسلاميه تربيه',dict:'املاء',eng:'انجليزيه english',calli:'خط',writ:'كتابه تعبير',comp:'اعلام الي حاسوب informatique',gram2:'نحو',psy:'نفس',morph2:'صرف',crit:'نقد',math2:'رياضيات',bio:'احياء بيولوجيا',islam2:'اسلاميه تربيه',ling:'لسانيات',eng2:'انجليزيه english',ai:'ذكاء اصطناعي',history:'تاريخ فكر',algna:'جزائر شمال افريقيا',sadr:'اسلام صدر',civ:'حضارات',prehist:'قبل التاريخ',hgeo:'جغرافيا بشريه',maps:'خرائط',stat:'احصاء',pgeo:'جغرافيا طبيعيه',dz:'جزائر',docs:'وثائق جغرافيه',euro:'اوروبا',abbas:'عباسيه خلافه',clim:'مناخيه',pop:'سكان',tech:'تقنيات التعلم',maghrib:'مغرب اسلامي'};
 
   var ens=$('ens'), tsw=$('tsw'), tq=$('tq'), tno=$('tno'), ssw=$('ssw'), sq=$('sq'), subs=$('subs'), acts=$('acts'), tops=$('tops'), rels=$('rels'), back=$('backb');
   var ensCards=[].slice.call(ens.querySelectorAll('.ens'));
